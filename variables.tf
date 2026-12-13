@@ -36,7 +36,7 @@ variable "min_age_days" {
 variable "snapshot_age_days" {
   description = "Snapshots older than this (and not used by an AMI) are flagged."
   type        = number
-  default     = 180
+  default     = 0
 }
 
 variable "nat_idle_days" {

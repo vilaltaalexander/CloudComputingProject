@@ -114,6 +114,7 @@ def build_email(report_id, findings, errors):
 
 
 def handler(event, context):
+    t0 = time.perf_counter() 
     findings, errors = [], []
     for region in REGIONS:
         ec2 = boto3.client("ec2", region_name=region)
@@ -128,6 +129,9 @@ def handler(event, context):
                 log.exception("scan failed: %s %s", region, name)
                 errors.append(f"{region}/{name}: {e}")
 
+    if isinstance(event, dict) and event.get("benchmark"):
+        return {"scan_seconds": round(time.perf_counter() - t0, 3),
+                "findings": len(findings), "errors": errors}
     report_id = uuid.uuid4().hex
     if findings:
         s3.put_object(Bucket=os.environ["BUCKET"], Key=f"reports/{report_id}.json",

@@ -278,7 +278,7 @@ resource "aws_lambda_function" "scanner" {
   handler          = "scanner.handler"
   filename         = data.archive_file.lambda.output_path
   source_code_hash = data.archive_file.lambda.output_base64sha256
-  timeout          = 300
+  timeout          = 1200
   memory_size      = 256
 
   environment {
